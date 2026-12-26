@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Builder</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+  <link rel="stylesheet" href="vendor/codemirror/material-darker.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Code Builder</h1>
+    <select id="projects" aria-label="Project"></select>
+    <form id="build-form">
+      <input id="prompt" maxlength="4000" autocomplete="off" aria-label="What to build"
+             placeholder="Describe an app to build, e.g. a to-do list with due dates">
+      <button id="build" class="primary">Build</button>
+      <button id="stop" type="button" hidden>Stop</button>
+    </form>
+  </header>
+
+  <main>
+    <nav aria-label="Files">
+      <h2>Files</h2>
+      <ul id="files"></ul>
+    </nav>
+
+    <section id="editor-pane" aria-label="Code editor">
+      <div class="bar">
+        <span id="filename">No file open</span>
+        <button id="save" disabled title="Ctrl+S">Save</button>
+      </div>
+      <div id="editor"></div>
+    </section>
+
+    <section id="preview-pane" aria-label="Preview">
+      <div class="bar">
+        <span>Preview</span>
+        <button id="refresh" disabled>Refresh</button>
+        <a id="open-preview" target="_blank" rel="noopener" hidden>Open in new tab</a>
+      </div>
+      <p id="no-preview">Nothing to preview yet.</p>
+      <iframe id="preview" title="App preview" hidden
+              sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-downloads"></iframe>
+    </section>
+  </main>
+
+  <footer id="status" role="status">Ready</footer>
+
+  <script src="vendor/codemirror/codemirror.js"></script>
+  <script src="vendor/codemirror/closebrackets.js"></script>
+  <script src="vendor/codemirror/matchbrackets.js"></script>
+  <script src="vendor/codemirror/mode-xml.js"></script>
+  <script src="vendor/codemirror/mode-javascript.js"></script>
+  <script src="vendor/codemirror/mode-css.js"></script>
+  <script src="vendor/codemirror/mode-htmlmixed.js"></script>
+  <script src="vendor/codemirror/mode-python.js"></script>
+  <script src="vendor/codemirror/mode-markdown.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

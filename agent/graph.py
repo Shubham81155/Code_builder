@@ -1,4 +1,5 @@
 from dotenv import load_dotenv
+from groq import BadRequestError
 from langchain_core.globals import set_verbose, set_debug
 from langchain_groq.chat_models import ChatGroq
 from langgraph.constants import END
@@ -14,7 +15,28 @@ _ = load_dotenv()
 set_debug(True)
 set_verbose(True)
 
-llm = ChatGroq(model="openai/gpt-oss-120b")
+MAX_TOOL_CALL_ATTEMPTS = 5
+
+
+class RetryingChatGroq(ChatGroq):
+    """ChatGroq that asks again when Groq rejects a malformed tool call.
+
+    The model sometimes calls a tool that doesn't exist (e.g. `list_file`), which
+    Groq reports as a 400 `tool_use_failed` error. The client doesn't retry 400s.
+    """
+
+    def _generate(self, *args, **kwargs):
+        for attempt in range(1, MAX_TOOL_CALL_ATTEMPTS + 1):
+            try:
+                return super()._generate(*args, **kwargs)
+            except BadRequestError as e:
+                if "tool_use_failed" not in str(e) or attempt == MAX_TOOL_CALL_ATTEMPTS:
+                    raise
+                print(f"Invalid tool call from model, retrying ({attempt}/{MAX_TOOL_CALL_ATTEMPTS - 1})")
+
+
+# max_retries covers rate limits (429): the Groq client waits before each retry.
+llm = RetryingChatGroq(model="openai/gpt-oss-120b", max_retries=10)
 
 
 def planner_agent(state: dict) -> dict:

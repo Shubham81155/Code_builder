@@ -32,6 +32,19 @@ Now that we are done with all the set-up & installation steps we can start the a
     python main.py
   ```
 
+### 🖥️ Web Page with Code Editor
+To build, edit and preview apps in your browser instead, run:
+  ```bash
+    python -m web.server
+  ```
+Then open http://localhost:8765. Press `Ctrl+C` in the terminal to stop it.
+
+- Each build gets its own folder in `projects/`, which is not committed to git.
+- Save with `Ctrl+S`; the preview refreshes after each save.
+- The preview runs HTML/CSS/JS apps. Python or React projects can be edited, but not run.
+- If a build fails, its full log is in `projects/.logs/`.
+- Run the tests with `python -m unittest discover tests`.
+
 ### 🧪 Example Prompts
 - Create a to-do list application using html, css, and javascript.
 - Create a simple calculator web application.

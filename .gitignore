@@ -22,3 +22,6 @@ wheels/
 
 # System files
 .DS_Store
+
+# Projects built from the web page
+projects/
